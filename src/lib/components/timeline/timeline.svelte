@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type {TimelineItem} from "$lib/types/timeline";
-    import Item from "$lib/components/timeline/item.svelte";
+    import type {TimelineItem} from "#lib/types/timeline.js";
+    import Item from "#lib/components/timeline/item.svelte";
     import gsap from 'gsap';
     import {ScrollTrigger} from 'gsap/ScrollTrigger';
 
@@ -27,7 +27,7 @@
             tags: ['DrinkingGames', 'Livestreams', 'Web Development']
         },
         {
-            date: 'Juli 2024',
+            date: 'July 2024',
             title: 'Like to be active, I play rugby, snowboard and work out. I even walked the 4 day march in Nijmegen',
             description: 'I also created a website to see who of your favorite spotify artists were performing in Nijmegen during the march (invite only)',
             link: 'https://vierdaagse.vdhorst.dev/',
@@ -54,8 +54,9 @@
         }
     ]);
 
-    let containerRef: HTMLDivElement;
+    let containerRef: HTMLElement;
     let timelineContainer: HTMLDivElement;
+    let active = $state(0);
 
     $effect(() => {
         if (!containerRef || !timelineContainer) return;
@@ -77,6 +78,10 @@
 
         // Create master timeline
         const tl = gsap.timeline({
+            // Each item crossfades into the next around t = 2i - 0.5
+            onUpdate: () => {
+                active = Math.min(items.length - 1, Math.floor((tl.time() + 0.5) / 2));
+            },
             scrollTrigger: {
                 trigger: containerRef,
                 start: 'top top',
@@ -143,14 +148,26 @@
     });
 </script>
 
-<div bind:this={containerRef} class="relative h-screen overflow-hidden" id="timeline">
-    <div bind:this={timelineContainer} class="absolute inset-0 flex items-center justify-center">
-        {#each items as item (item.date)}
-            <div class="timeline-item absolute inset-0 flex items-center justify-center">
-                <div class="max-w-2xl mx-auto px-4 w-full">
+<section bind:this={containerRef} class="relative h-screen overflow-hidden" id="timeline">
+    <!-- Width is capped by viewport height so the whole post (header, square photo, caption) fits on screen -->
+    <div class="mx-auto flex h-full w-full max-w-[min(30rem,calc(100svh-23rem))] min-w-[18rem] flex-col px-2 py-6 sm:px-0">
+        <ol class="grid gap-1.5" style:grid-template-columns="repeat({items.length}, minmax(0, 1fr))" aria-hidden="true">
+            {#each items as item, i (item.date)}
+                <li class="h-1 overflow-hidden rounded-full bg-foreground/15">
+                    <div
+                            class="h-full origin-left bg-foreground transition-transform duration-500 ease-out"
+                            style:transform="scaleX({i <= active ? 1 : 0})"
+                    ></div>
+                </li>
+            {/each}
+        </ol>
+
+        <div bind:this={timelineContainer} class="relative mt-4 flex-1">
+            {#each items as item (item.date)}
+                <div class="timeline-item absolute inset-0 flex items-center">
                     <Item {item} loading={false}/>
                 </div>
-            </div>
-        {/each}
+            {/each}
+        </div>
     </div>
-</div>
+</section>

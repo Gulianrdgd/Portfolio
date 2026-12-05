@@ -1,44 +1,50 @@
 <script lang="ts">
-    import {Skeleton} from '$lib/components/ui/skeleton';
+    import {Skeleton} from '#lib/components/ui/skeleton/index.js';
     import {Heart, MessageCircle, Share2} from '@lucide/svelte';
-    import {CardContent, CardHeader, Root as CardRoot} from "$lib/components/ui/card";
-    import type {TimelineItem} from "$lib/types/timeline";
-    import ImageCarrousel from "$lib/components/timeline/imageCarrousel.svelte";
+    import {CardContent, CardHeader, Root as CardRoot} from "#lib/components/ui/card/index.js";
+    import type {TimelineItem} from "#lib/types/timeline.js";
+    import ImageCarrousel from "#lib/components/timeline/imageCarrousel.svelte";
+    import logo from '#lib/assets/logo.png';
 
     let {item, loading}: { item: TimelineItem; loading: boolean } = $props();
-
 </script>
 
+<article class="w-full overflow-hidden rounded-3xl border bg-card">
+    <header class="flex items-center gap-3 px-4 py-3">
+        <img alt="" class="size-9" src={logo}/>
+        <div class="leading-tight">
+            <p class="text-sm font-semibold">Julian van der Horst</p>
+            <p class="text-xs text-muted-foreground">{item.date}</p>
+        </div>
+    </header>
 
-<span class="text-center text-2xl font-bold text-gray-400 w-full">
-    {item.date}
-</span>
-
-<CardRoot class="overflow-hidden border-border bg-card pt-0">
     <ImageCarrousel image_filenames={item.image}/>
-    <CardContent class="pt-0 space-y-3">
-        <div>
-            <p class="text-sm text-foreground">
-                <span class="font-semibold text-2xl">{item.title}</span>
-            </p>
-            <p class="text-sm text-foreground mt-1">{item.description}</p>
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-            <a class="text-sm text-accent mt-2" href={item.link}>{item.link}</a>
+
+    <div class="space-y-2 px-4 pt-3 pb-5">
+        <div class="flex gap-4 pb-1">
+            <Heart class="size-6 transition-transform duration-200 hover:scale-150 hover:text-red-500"/>
+            <MessageCircle class="size-6"/>
+            <Share2 class="size-6"/>
         </div>
 
-        <div class="flex flex-wrap gap-2">
+        <h3 class="font-display text-lg leading-snug font-semibold text-pretty md:text-xl">{item.title}</h3>
+
+        {#if item.description}
+            <p class="text-sm leading-relaxed text-pretty text-muted-foreground">{item.description}</p>
+        {/if}
+
+        {#if item.link}
+            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+            <a href={item.link} class="block truncate text-sm text-primary hover:underline">{item.link}</a>
+        {/if}
+
+        <div class="flex flex-wrap gap-x-2 gap-y-1">
             {#each item.tags as tag (tag)}
-                <span class="text-sm text-primary hover:underline cursor-pointer">#{tag.replace(/\s+/g, '')}</span>
+                <span class="cursor-pointer text-sm text-primary hover:underline">#{tag.replace(/\s+/g, '')}</span>
             {/each}
         </div>
-
-        <div class="flex gap-4">
-            <Heart class="scale-100 hover:scale-150 accent-red-600"/>
-            <MessageCircle/>
-            <Share2/>
-        </div>
-    </CardContent>
-</CardRoot>
+    </div>
+</article>
 
 {#if loading}
     <CardRoot class="overflow-hidden bg-card">

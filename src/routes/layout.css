@@ -2,43 +2,46 @@
 
 @import 'tw-animate-css';
 
-@import '@fontsource/chakra-petch';
+@import '@fontsource/chakra-petch/500.css';
+@import '@fontsource/chakra-petch/600.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-	--radius: 0.625rem;
-	--background: #0f172a;
-	--foreground: #e2e8f0;
-	--card: #1e293b;
-	--card-foreground: #e2e8f0;
-	--popover: #1e293b;
-	--popover-foreground: #e2e8f0;
-	--primary: #0085ff;
+	--radius: 0.75rem;
+	--background: #0b0d10;
+	--foreground: #e9ebee;
+	--card: #121519;
+	--card-foreground: #e9ebee;
+	--popover: #121519;
+	--popover-foreground: #e9ebee;
+	--primary: #2b8aff;
 	--primary-foreground: #ffffff;
-	--secondary: #334155;
-	--secondary-foreground: #e2e8f0;
-	--muted: #334155;
-	--muted-foreground: #94a3b8;
-	--accent: #0085ff;
+	--secondary: #1a1e23;
+	--secondary-foreground: #e9ebee;
+	--muted: #1a1e23;
+	--muted-foreground: #8a929c;
+	--accent: #2b8aff;
 	--accent-foreground: #ffffff;
 	--destructive: #ef4444;
-	--border: #334155;
-	--input: #334155;
-	--ring: #0085ff;
+	--border: rgb(255 255 255 / 0.08);
+	--input: rgb(255 255 255 / 0.12);
+	--ring: #2b8aff;
 	--chart-1: oklch(0.646 0.222 41.116);
 	--chart-2: oklch(0.6 0.118 184.704);
 	--chart-3: oklch(0.398 0.07 227.392);
 	--chart-4: oklch(0.828 0.189 84.429);
 	--chart-5: oklch(0.769 0.188 70.08);
-	--sidebar: #1e293b;
-	--sidebar-foreground: #e2e8f0;
-	--sidebar-primary: #0084fe;
+	--sidebar: #121519;
+	--sidebar-foreground: #e9ebee;
+	--sidebar-primary: #2b8aff;
 	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #334155;
-	--sidebar-accent-foreground: #e2e8f0;
-	--sidebar-border: #334155;
-	--sidebar-ring: #0084fe;
+	--sidebar-accent: #1a1e23;
+	--sidebar-accent-foreground: #e9ebee;
+	--sidebar-border: rgb(255 255 255 / 0.08);
+	--sidebar-ring: #2b8aff;
 }
 
 .dark {
@@ -76,7 +79,9 @@
 }
 
 @theme inline {
-	--font-family-sans: 'Chakra Petch', system-ui, -apple-system, sans-serif;
+	--font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
+	--font-display: 'Chakra Petch', 'Geist Variable', system-ui, sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -118,12 +123,46 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+	html {
+		scroll-behavior: smooth;
+	}
 	body {
-		@apply bg-background text-foreground;
-		font-family:
-			'Chakra Petch',
-			system-ui,
-			-apple-system,
-			sans-serif;
+		@apply bg-background font-sans text-foreground antialiased;
+	}
+	::selection {
+		background: color-mix(in srgb, var(--primary) 35%, transparent);
+	}
+}
+
+/* Subtle film grain over the whole page */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+	opacity: 0.05;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes scroll-cue {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(250%);
+	}
+}
+
+.animate-scroll-cue {
+	animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.animate-scroll-cue {
+		animation: none;
 	}
 }
