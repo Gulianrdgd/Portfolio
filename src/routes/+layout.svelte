@@ -12,6 +12,8 @@
     <meta content="Julian van der Horst, Full Stack Developer, Web Development, NOLAI, Radboud University, Software Engineer"
           name="keywords"/>
     <meta content="Julian van der Horst" name="author"/>
+    <!-- Keep the photos out of image search; the page itself is still indexed -->
+    <meta content="noimageindex" name="robots"/>
 
     <!-- Open Graph / Facebook -->
     <meta content="website" property="og:type"/>

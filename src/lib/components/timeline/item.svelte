@@ -18,7 +18,7 @@
         </div>
     </header>
 
-    <ImageCarrousel image_filenames={item.image}/>
+    <ImageCarrousel images={item.image}/>
 
     <div class="space-y-2 px-4 pt-3 pb-5">
         <div class="flex gap-4 pb-1">

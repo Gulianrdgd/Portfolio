@@ -1,5 +1,4 @@
 <script lang="ts">
-	import julian from '#lib/assets/JulianWithBG.png';
 	import logo from '#lib/assets/logo.png';
 	import { ArrowRight } from '@lucide/svelte';
 </script>
@@ -69,10 +68,12 @@
 		</div>
 
 		<div class="relative mx-auto w-full max-w-[15rem] sm:max-w-sm lg:max-w-md">
-			<img
+			<enhanced:img
 				alt="Portrait of Julian van der Horst"
 				class="h-auto w-full [mask-image:linear-gradient(to_bottom,black_72%,transparent)]"
-				src={julian}
+				src="#lib/assets/JulianWithBG.png?w=900;768;480"
+				sizes="(min-width: 1024px) 448px, (min-width: 640px) 384px, 240px"
+				fetchpriority="high"
 			/>
 		</div>
 	</div>

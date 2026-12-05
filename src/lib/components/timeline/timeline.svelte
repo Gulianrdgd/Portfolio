@@ -1,5 +1,6 @@
 <script lang="ts">
     import type {TimelineItem} from "#lib/types/timeline.js";
+    import type {Picture} from "@sveltejs/enhanced-img";
     import Item from "#lib/components/timeline/item.svelte";
     import gsap from 'gsap';
     import {ScrollTrigger} from 'gsap/ScrollTrigger';
@@ -8,13 +9,20 @@
         gsap.registerPlugin(ScrollTrigger);
     }
 
+    // Photos are optimized at build time by @sveltejs/enhanced-img
+    const pictures = import.meta.glob<{ default: Picture }>('/src/lib/assets/timeline/*.{jpg,jpeg,png}', {
+        eager: true,
+        query: {enhanced: true, w: '960;480'}
+    });
+    const img = (name: string) => pictures[`/src/lib/assets/timeline/${name}`].default;
+
     let items = $state<TimelineItem[]>([
         {
             date: 'August 2018',
             title: 'Studied Computer Science (BSc) and Cyber security (MSc) at the Radboud University',
             description: '',
             type: 'project',
-            image: ['/images/university1.jpg', '/images/university2.jpeg', '/images/university3.jpg'],
+            image: [img('university1.jpg'), img('university2.jpeg'), img('university3.jpg')],
             tags: ['Web Development', 'Portfolio', 'Design']
         },
         {
@@ -23,7 +31,7 @@
             description: 'My study association was now fully online, so I created online "experiences" for my fellow students.',
             link: 'https://github.com/Gulianrdgd',
             type: 'education',
-            image: ['/images/project1.png', '/images/project2.png'],
+            image: [img('project1.png'), img('project2.png')],
             tags: ['DrinkingGames', 'Livestreams', 'Web Development']
         },
         {
@@ -32,7 +40,7 @@
             description: 'I also created a website to see who of your favorite spotify artists were performing in Nijmegen during the march (invite only)',
             link: 'https://vierdaagse.vdhorst.dev/',
             type: 'project',
-            image: ['/images/sport1.jpg', '/images/sport2.jpg', '/images/sport3.png'],
+            image: [img('sport1.jpg'), img('sport2.jpg'), img('sport3.png')],
             tags: ['Rugby', 'Vierdaagse', 'Spotify']
         },
         {
@@ -41,7 +49,7 @@
             description: 'I am part of the tech team that helps with our AI projects and builds/maintains our services',
             link: 'https://www.ru.nl/over-ons/nieuws/whitepaper-veilig-experimenteren-met-taalmodellen',
             type: 'work',
-            image: ['/images/nolai1.jpeg', '/images/nolai2.png', "/images/nolai3.png"],
+            image: [img('nolai1.jpeg'), img('nolai2.png'), img('nolai3.png')],
             tags: ['NOLAI', 'Tech team', 'Nijmegen']
         },
         {
@@ -49,7 +57,7 @@
             title: 'A maker, I like to fix and build things',
             description: 'I have repaired tvs, vacuums, bikes and more. I also like to build things from scratch like furniture or 3d prints',
             type: 'project',
-            image: ['/images/personal1.jpeg', '/images/personal2.jpeg', "/images/personal3.jpeg", "/images/personal4.jpeg"],
+            image: [img('personal1.jpeg'), img('personal2.jpeg'), img('personal3.jpeg'), img('personal4.jpeg')],
             tags: ['Maker', 'Repair', '3d-printing']
         }
     ]);

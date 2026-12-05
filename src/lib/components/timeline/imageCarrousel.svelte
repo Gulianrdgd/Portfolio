@@ -1,5 +1,6 @@
 <script lang="ts">
     import type {CarouselAPI} from "#lib/components/ui/carousel/context.js";
+    import type {Picture} from "@sveltejs/enhanced-img";
     import {
         CarouselContent,
         CarouselItem,
@@ -8,33 +9,12 @@
         Root as CarouselRoot
     } from "#lib/components/ui/carousel/index.js";
 
-    let {image_filenames}: { image_filenames: string[] } = $props();
+    let {images}: { images: Picture[] } = $props();
 
-    // Track which images successfully loaded
-    let loadedImages = $state<string[]>([]);
     let api = $state<CarouselAPI>();
 
     const count = $derived(api ? api.scrollSnapList().length : 0);
     let current = $state(0);
-
-    // Check which images actually exist
-    $effect(() => {
-        const checkImages = async () => {
-            const results = await Promise.all(
-                image_filenames.map(async (filename) => {
-                    try {
-                        const response = await fetch(filename, {method: 'HEAD'});
-                        return response.ok ? filename : null;
-                    } catch {
-                        return null;
-                    }
-                })
-            );
-            loadedImages = results.filter((img): img is string => img !== null);
-        };
-
-        checkImages();
-    });
 
     $effect(() => {
         if (api) {
@@ -47,19 +27,21 @@
 </script>
 
 <div class="relative aspect-square w-full overflow-hidden bg-secondary">
-    {#if loadedImages.length > 0}
+    {#if images.length > 0}
         <CarouselRoot
                 class="h-full w-full"
                 opts={{loop: true}}
                 setApi={(emblaApi) => (api = emblaApi)}
         >
             <CarouselContent class="ms-0">
-                {#each loadedImages as src, i (src)}
+                {#each images as src, i (src.img.src)}
                     <CarouselItem class="ps-0">
-                        <img
+                        <enhanced:img
                                 {src}
                                 alt="Slide {i + 1}"
                                 class="aspect-square w-full object-cover"
+                                sizes="min(480px, 100vw)"
+                                loading="lazy"
                                 onerror={(e) => {
                                 // Hide broken images
                                 e.currentTarget.className = "hidden";
