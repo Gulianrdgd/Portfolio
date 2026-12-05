@@ -1,5 +1,5 @@
 services:
-  web:
+  portfolio_web:
     build: .
     restart: unless-stopped
     networks:
